@@ -1,17 +1,16 @@
 'use client';
 
+import { btnPrimary } from '@/components/Kuitansi';
+import { useLang } from '@/components/Lang';
+
 // Last-resort boundary so an unexpected server error shows a retry instead of Next's bare error page.
 export default function AppError({ reset }: { error: Error; reset: () => void }) {
+  const id = useLang() === 'id';
   return (
-    <main className="max-w-3xl mx-auto px-4 py-16 text-center space-y-4">
-      <h1 className="text-lg font-semibold text-[#19261F]">Something went wrong</h1>
-      <p className="text-sm text-[#5C6A5E]">Please try again. Your saved invoices are safe.</p>
-      <button
-        onClick={reset}
-        className="px-4 py-2 rounded-md bg-[#0B5C42] text-[#F6F7F1] font-mono text-[13px] font-bold hover:bg-[#094B36]"
-      >
-        TRY AGAIN
-      </button>
+    <main className="mx-auto max-w-xl space-y-4 px-4 py-16 text-center">
+      <h1 className="font-cond text-3xl font-extrabold uppercase text-print">{id ? 'Terjadi kesalahan' : 'Something went wrong'}</h1>
+      <p className="text-[15px] text-muted">{id ? 'Silakan coba lagi. Invoice yang tersimpan tetap aman.' : 'Please try again. Your saved invoices are safe.'}</p>
+      <button onClick={reset} className={btnPrimary}>{id ? 'Coba lagi' : 'Try again'}</button>
     </main>
   );
 }

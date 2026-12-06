@@ -10,9 +10,9 @@ const fontsDir = path.join(process.cwd(), 'public', 'fonts');
 Font.register({
   family: 'Caladea',
   fonts: [
-    { src: path.join(fontsDir, 'caladea-regular.ttf') },
-    { src: path.join(fontsDir, 'caladea-bold.ttf'), fontWeight: 'bold' },
-    { src: path.join(fontsDir, 'caladea-italic.ttf'), fontStyle: 'italic' },
+    { src: path.join(fontsDir, 'caladea-regular.ttf'), fontWeight: 'normal', fontStyle: 'normal' },
+    { src: path.join(fontsDir, 'caladea-bold.ttf'), fontWeight: 'bold', fontStyle: 'normal' },
+    { src: path.join(fontsDir, 'caladea-italic.ttf'), fontWeight: 'normal', fontStyle: 'italic' },
     { src: path.join(fontsDir, 'caladea-bold-italic.ttf'), fontWeight: 'bold', fontStyle: 'italic' },
   ],
 });
@@ -20,9 +20,9 @@ Font.register({
 Font.register({
   family: 'Lato',
   fonts: [
-    { src: path.join(fontsDir, 'lato-regular.ttf') },
-    { src: path.join(fontsDir, 'lato-bold.ttf'), fontWeight: 'bold' },
-    { src: path.join(fontsDir, 'lato-italic.ttf'), fontStyle: 'italic' },
+    { src: path.join(fontsDir, 'lato-regular.ttf'), fontWeight: 'normal', fontStyle: 'normal' },
+    { src: path.join(fontsDir, 'lato-bold.ttf'), fontWeight: 'bold', fontStyle: 'normal' },
+    { src: path.join(fontsDir, 'lato-italic.ttf'), fontWeight: 'normal', fontStyle: 'italic' },
     { src: path.join(fontsDir, 'lato-bold-italic.ttf'), fontWeight: 'bold', fontStyle: 'italic' },
   ],
 });
@@ -30,100 +30,96 @@ Font.register({
 Font.register({
   family: 'Montserrat',
   fonts: [
-    { src: path.join(fontsDir, 'montserrat-regular.ttf') },
-    { src: path.join(fontsDir, 'montserrat-bold.ttf'), fontWeight: 'bold' },
-    { src: path.join(fontsDir, 'montserrat-italic.ttf'), fontStyle: 'italic' },
+    { src: path.join(fontsDir, 'montserrat-regular.ttf'), fontWeight: 'normal', fontStyle: 'normal' },
+    { src: path.join(fontsDir, 'montserrat-bold.ttf'), fontWeight: 'bold', fontStyle: 'normal' },
+    { src: path.join(fontsDir, 'montserrat-italic.ttf'), fontWeight: 'normal', fontStyle: 'italic' },
     { src: path.join(fontsDir, 'montserrat-bold-italic.ttf'), fontWeight: 'bold', fontStyle: 'italic' },
   ],
 });
 
-// Colors
-const G555    = '#555555';
-const G777    = '#777777';
-const G666    = '#666666';
-const WHITE   = '#FFFFFF';
-const BLACK   = '#1A1A1A';
-const LIGHT   = '#F7F9FC';
-const MGRAY   = '#E8E8E8';
-const LBLUE   = '#F0F4F8';
-const BADGEBG = '#E8F4E8';
-const BADGEFG = '#2E7D32';
-const G333    = '#333333';
+// Kuitansi Karbon on paper: the user's colour prints the form (rules, labels, boxes);
+// everything filled in is near-black so the document stays sober for finance teams.
+const INK    = '#1A1A1A';
+const SOFT   = '#55534F';
+const FAINT  = '#8A8580';
+const RULE   = '#D9D4CC';
+const WHITE  = '#FFFFFF';
 
-const CW = 493;
+const CW = 493; // content width: A4 595pt minus 51pt margins
 
 function buildStyles(f: FontChoice, primary: string) {
   const B = { fontFamily: f, fontWeight: 'bold' } as const;
+  const label = { ...B, fontSize: 7, color: primary, letterSpacing: 1.1 } as const;
   return {
-    page:       { fontFamily: f, paddingLeft: 51, paddingRight: 51, paddingTop: 45, paddingBottom: 45, fontSize: 9, color: BLACK, backgroundColor: WHITE },
+    page:       { fontFamily: f, fontStyle: 'normal' as const, paddingHorizontal: 51, paddingTop: 42, paddingBottom: 48, fontSize: 9, color: INK, backgroundColor: WHITE },
     // header
-    headerRow:  { flexDirection: 'row' as const, borderBottomWidth: 2.5, borderBottomColor: primary, paddingBottom: 8, marginBottom: 10 },
-    hLeft:      { width: CW * 0.55 },
-    hRight:     { width: CW * 0.45, alignItems: 'flex-end' as const },
-    logo:       { height: 40, maxWidth: 160, objectFit: 'contain' as const, marginBottom: 6 },
-    senderName: { ...B, fontSize: 14, color: primary, marginBottom: 3 },
-    senderTitle:{ fontFamily: f, fontSize: 9, color: G555, marginBottom: 2 },
-    senderCtc:  { fontFamily: f, fontSize: 8, color: G777, marginBottom: 1 },
-    invTitle:   { ...B, fontSize: 18, color: primary, marginBottom: 4 },
-    invNo:      { fontFamily: f, fontSize: 9, color: G555, marginBottom: 5 },
-    badge:      { backgroundColor: BADGEBG, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 3 },
-    badgeText:  { ...B, fontSize: 8, color: BADGEFG },
+    headerRow:  { flexDirection: 'row' as const, justifyContent: 'space-between' as const, alignItems: 'flex-end' as const },
+    hLeft:      { width: CW * 0.58 },
+    hRight:     { width: CW * 0.42, alignItems: 'flex-end' as const },
+    logo:       { height: 38, maxWidth: 150, objectFit: 'contain' as const, marginBottom: 8 },
+    senderName: { ...B, fontSize: 13, color: INK, marginBottom: 2 },
+    senderTitle:{ fontFamily: f, fontSize: 8.5, color: SOFT, marginBottom: 2 },
+    senderCtc:  { fontFamily: f, fontSize: 8, color: SOFT, marginBottom: 1 },
+    invTitle:   { ...B, fontSize: 26, color: primary, letterSpacing: 3, marginBottom: 2 },
+    invNo:      { ...B, fontSize: 9.5, color: INK, marginBottom: 5 },
+    typeBox:    { borderWidth: 1, borderColor: primary, paddingHorizontal: 7, paddingVertical: 2.5 },
+    typeText:   { ...B, fontSize: 7.5, color: primary, letterSpacing: 1 },
+    // the printed double rule
+    rule1:      { borderBottomWidth: 1.6, borderBottomColor: primary, marginTop: 10 },
+    rule2:      { borderBottomWidth: 0.5, borderBottomColor: primary, marginTop: 1.6, marginBottom: 14 },
     // bill + meta
-    billMetaRow:{ flexDirection: 'row' as const, marginBottom: 12 },
-    billBlock:  { width: CW * 0.52, paddingRight: 20 },
+    billMetaRow:{ flexDirection: 'row' as const, marginBottom: 16 },
+    billBlock:  { width: CW * 0.52, paddingRight: 22 },
     metaBlock:  { width: CW * 0.48 },
-    blockLabel: { ...B, fontSize: 8, color: primary, borderBottomWidth: 0.8, borderBottomColor: primary, paddingBottom: 5, marginBottom: 5 },
-    clientCo:   { ...B, fontSize: 10, color: BLACK, marginBottom: 2 },
-    clientDtl:  { fontFamily: f, fontSize: 9, color: G555, marginBottom: 2, lineHeight: 1.4 },
-    metaRow:    { flexDirection: 'row' as const, marginBottom: 3 },
-    metaLbl:    { fontFamily: f, fontSize: 9, color: G777, width: 75 },
-    metaColon:  { fontFamily: f, fontSize: 9, color: G777, width: 10 },
-    metaVal:    { ...B, fontSize: 9, color: BLACK, flex: 1, textAlign: 'right' as const },
+    blockLabel: { ...label, marginBottom: 5 },
+    clientCo:   { ...B, fontSize: 10.5, color: INK, marginBottom: 2 },
+    clientDtl:  { fontFamily: f, fontSize: 8.5, color: SOFT, marginBottom: 1.5, lineHeight: 1.35 },
+    metaRow:    { flexDirection: 'row' as const, borderBottomWidth: 0.6, borderBottomColor: primary, borderBottomStyle: 'dotted' as const, paddingVertical: 3.5 },
+    metaLbl:    { ...label, width: 78, paddingTop: 1 },
+    metaVal:    { ...B, fontSize: 9, color: INK, flex: 1, textAlign: 'right' as const },
     // table
-    tHdr:       { flexDirection: 'row' as const, backgroundColor: primary, paddingTop: 8, paddingBottom: 8, paddingLeft: 6, paddingRight: 6 },
-    tRow:       { flexDirection: 'row' as const, paddingTop: 8, paddingBottom: 8, paddingLeft: 6, paddingRight: 6, borderBottomWidth: 0.5, borderBottomColor: MGRAY },
+    tHdr:       { flexDirection: 'row' as const, borderTopWidth: 1.6, borderTopColor: primary, borderBottomWidth: 0.6, borderBottomColor: primary, paddingVertical: 6, paddingHorizontal: 4 },
+    tRow:       { flexDirection: 'row' as const, paddingVertical: 7, paddingHorizontal: 4, borderBottomWidth: 0.5, borderBottomColor: RULE },
     colNo:      { width: CW * 0.05 },
-    colDesc:    { width: CW * 0.50 },
+    colDesc:    { width: CW * 0.49 },
     colQty:     { width: CW * 0.08 },
     colUnit:    { width: CW * 0.10 },
-    colPrice:   { width: CW * 0.135 },
-    colAmt:     { width: CW * 0.135 },
-    thL:        { ...B, fontSize: 8, color: WHITE },
-    thC:        { ...B, fontSize: 8, color: WHITE, textAlign: 'center' as const },
-    thR:        { ...B, fontSize: 8, color: WHITE, textAlign: 'right' as const },
-    tdBold:     { ...B, fontSize: 9, color: BLACK, marginBottom: 2 },
-    tdSub:      { fontFamily: f, fontSize: 8, color: G666, lineHeight: 1.2, marginBottom: 1 },
-    tdC:        { fontFamily: f, fontSize: 9, color: BLACK, textAlign: 'center' as const },
-    tdGC:       { fontFamily: f, fontSize: 9, color: G777, textAlign: 'center' as const },
-    tdR:        { fontFamily: f, fontSize: 9, color: BLACK, textAlign: 'right' as const },
-    // terbilang
-    terbBox:    { backgroundColor: LBLUE, borderLeftWidth: 3.5, borderLeftColor: primary, paddingLeft: 12, paddingRight: 12, paddingTop: 8, paddingBottom: 8, marginTop: 10, marginBottom: 10 },
-    terbTxt:    { fontFamily: f, fontSize: 9, color: G333 },
-    // totals
-    totRow:     { flexDirection: 'row' as const, paddingVertical: 5, paddingHorizontal: 10, borderBottomWidth: 0.5, borderBottomColor: MGRAY },
-    totFinal:   { flexDirection: 'row' as const, paddingVertical: 5, paddingHorizontal: 10, backgroundColor: primary },
-    totLbl:     { fontFamily: f, flex: 0.7, fontSize: 9, color: G555 },
-    totVal:     { ...B, flex: 0.3, fontSize: 9, color: BLACK, textAlign: 'right' as const },
-    totFLbl:    { ...B, flex: 0.7, fontSize: 11, color: WHITE },
-    totFVal:    { ...B, flex: 0.3, fontSize: 11, color: WHITE, textAlign: 'right' as const },
+    colPrice:   { width: CW * 0.14 },
+    colAmt:     { width: CW * 0.14 },
+    thL:        { ...label },
+    thC:        { ...label, textAlign: 'center' as const },
+    thR:        { ...label, textAlign: 'right' as const },
+    tdBold:     { ...B, fontSize: 9, color: INK, marginBottom: 2 },
+    tdSub:      { fontFamily: f, fontSize: 7.8, color: SOFT, lineHeight: 1.25, marginBottom: 1 },
+    tdC:        { fontFamily: f, fontSize: 9, color: INK, textAlign: 'center' as const },
+    tdGC:       { fontFamily: f, fontSize: 9, color: FAINT, textAlign: 'center' as const },
+    tdR:        { fontFamily: f, fontSize: 9, color: INK, textAlign: 'right' as const },
+    // words + totals
+    sumRow:     { flexDirection: 'row' as const, marginTop: 14, justifyContent: 'space-between' as const },
+    wordsBlock: { width: CW * 0.52 },
+    wordsTxt:   { fontFamily: f, fontStyle: 'italic' as const, fontSize: 9.5, color: INK, lineHeight: 1.5, borderBottomWidth: 0.6, borderBottomColor: primary, borderBottomStyle: 'dotted' as const, paddingBottom: 3 },
+    totBlock:   { width: CW * 0.42 },
+    totRow:     { flexDirection: 'row' as const, justifyContent: 'space-between' as const, paddingVertical: 3 },
+    totLbl:     { fontFamily: f, fontSize: 9, color: SOFT },
+    totVal:     { fontFamily: f, fontSize: 9, color: INK },
+    totBox:     { marginTop: 6, borderWidth: 1.4, borderColor: primary, paddingHorizontal: 10, paddingVertical: 7 },
+    totBoxLbl:  { ...label, marginBottom: 2 },
+    totBoxVal:  { ...B, fontSize: 16, color: INK, textAlign: 'right' as const },
     // payment + sig
-    paySigRow:  { flexDirection: 'row' as const, marginTop: 16, marginBottom: 14 },
-    payBlock:   { width: CW * 0.6 },
-    sigBlock:   { width: CW * 0.4, alignItems: 'center' as const },
-    payBLabel:  { ...B, fontSize: 8, color: primary, borderBottomWidth: 0.8, borderBottomColor: primary, paddingBottom: 5, marginBottom: 6 },
-    payIntro:   { fontFamily: f, fontSize: 9, color: G555, marginBottom: 6 },
+    paySigRow:  { flexDirection: 'row' as const, marginTop: 24, justifyContent: 'space-between' as const },
+    payBlock:   { width: CW * 0.55 },
+    sigBlock:   { width: CW * 0.36, alignItems: 'center' as const },
+    payIntro:   { fontFamily: f, fontSize: 8.5, color: SOFT, marginBottom: 5 },
     payRow:     { flexDirection: 'row' as const, marginBottom: 3 },
-    payLbl:     { fontFamily: f, fontSize: 9, color: G777, width: 82 },
-    payColon:   { fontFamily: f, fontSize: 9, color: G777, width: 10 },
-    payVal:     { ...B, fontSize: 9, color: BLACK, flex: 1 },
-    sigLbl:     { fontFamily: f, fontSize: 8, color: G555, textAlign: 'center' as const, marginBottom: 2 },
-    sigSpacer:  { height: 40 },
-    sigLine:    { fontFamily: f, fontSize: 9, color: G555, textAlign: 'center' as const, marginBottom: 2 },
-    sigName:    { ...B, fontSize: 10, color: BLACK, textAlign: 'center' as const, marginBottom: 2 },
-    sigTitle:   { fontFamily: f, fontSize: 8, color: G555, textAlign: 'center' as const },
+    payLbl:     { fontFamily: f, fontSize: 8.5, color: SOFT, width: 76 },
+    payVal:     { ...B, fontSize: 9, color: INK, flex: 1 },
+    sigLbl:     { fontFamily: f, fontSize: 8.5, color: SOFT, textAlign: 'center' as const },
+    sigSpace:   { height: 46, width: '100%', borderBottomWidth: 0.8, borderBottomColor: INK, marginBottom: 4 },
+    sigName:    { ...B, fontSize: 10, color: INK, textAlign: 'center' as const, marginBottom: 1 },
+    sigTitle:   { fontFamily: f, fontSize: 8, color: SOFT, textAlign: 'center' as const },
     // footer
-    footerRule: { borderBottomWidth: 0.8, borderBottomColor: MGRAY, marginBottom: 8 },
-    footerTxt:  { fontFamily: f, fontSize: 8, color: G777, lineHeight: 1.5 },
+    footer:     { position: 'absolute' as const, left: 51, right: 51, bottom: 26, borderTopWidth: 0.5, borderTopColor: primary, paddingTop: 6 },
+    footerTxt:  { fontFamily: f, fontSize: 7.5, color: FAINT, lineHeight: 1.45 },
   };
 }
 
@@ -134,6 +130,7 @@ export function InvoicePDF({ data, logo }: { data: InvoiceData; logo?: { data: B
   const subtotal = calcSubtotal(data.items);
   const taxAmt   = calcTax(subtotal, data.discount, data.taxRate);
   const total    = calcTotal(subtotal, data.discount, taxAmt);
+  const contact  = [data.senderPhone, data.senderEmail].filter(Boolean).join('  ·  ');
 
   return (
     <Document title={`Invoice ${data.invoiceNumber}`}>
@@ -145,18 +142,20 @@ export function InvoicePDF({ data, logo }: { data: InvoiceData; logo?: { data: B
             {/* eslint-disable-next-line jsx-a11y/alt-text -- @react-pdf Image has no alt prop */}
             {logo ? <Image src={logo} style={s.logo} /> : null}
             <Text style={s.senderName}>{data.senderName}</Text>
-            <Text style={s.senderTitle}>{data.senderTitle}</Text>
-            <Text style={s.senderCtc}>{data.senderLocation}</Text>
-            <Text style={s.senderCtc}>{data.senderPhone}  |  {data.senderEmail}</Text>
+            {data.senderTitle ? <Text style={s.senderTitle}>{data.senderTitle}</Text> : null}
+            {data.senderLocation ? <Text style={s.senderCtc}>{data.senderLocation}</Text> : null}
+            {contact ? <Text style={s.senderCtc}>{contact}</Text> : null}
           </View>
           <View style={s.hRight}>
             <Text style={s.invTitle}>INVOICE</Text>
             <Text style={s.invNo}>No. {data.invoiceNumber}</Text>
             {data.invoiceType ? (
-              <View style={s.badge}><Text style={s.badgeText}>{data.invoiceType}</Text></View>
+              <View style={s.typeBox}><Text style={s.typeText}>{data.invoiceType}</Text></View>
             ) : null}
           </View>
         </View>
+        <View style={s.rule1} />
+        <View style={s.rule2} />
 
         {/* 2. BILL TO + META */}
         <View style={s.billMetaRow}>
@@ -170,25 +169,25 @@ export function InvoicePDF({ data, logo }: { data: InvoiceData; logo?: { data: B
             {data.clientEmail   ? <Text style={s.clientDtl}>{data.clientEmail}</Text>   : null}
           </View>
           <View style={s.metaBlock}>
-            <MetaRow s={s} label="No. Invoice"  value={data.invoiceNumber} />
-            {data.poRef ? <MetaRow s={s} label="Ref. PO/WO" value={data.poRef} /> : null}
-            <MetaRow s={s} label="Tgl. Invoice" value={data.invoiceDate} />
-            <MetaRow s={s} label="Jatuh Tempo"  value={data.dueDate} />
+            <MetaRow s={s} label="NO. INVOICE"  value={data.invoiceNumber} />
+            {data.poRef ? <MetaRow s={s} label="REF. PO/WO" value={data.poRef} /> : null}
+            <MetaRow s={s} label="TANGGAL" value={data.invoiceDate} />
+            <MetaRow s={s} label="JATUH TEMPO"  value={data.dueDate} />
           </View>
         </View>
 
         {/* 3. ITEMS TABLE */}
         <View>
-          <View style={s.tHdr}>
+          <View style={s.tHdr} fixed>
             <View style={s.colNo}>   <Text style={s.thC}>NO</Text></View>
             <View style={s.colDesc}> <Text style={s.thL}>DESKRIPSI LAYANAN</Text></View>
             <View style={s.colQty}>  <Text style={s.thC}>QTY</Text></View>
-            <View style={s.colUnit}> <Text style={s.thC}>UNIT</Text></View>
+            <View style={s.colUnit}> <Text style={s.thC}>SATUAN</Text></View>
             <View style={s.colPrice}><Text style={s.thR}>HARGA (RP)</Text></View>
             <View style={s.colAmt}>  <Text style={s.thR}>JUMLAH (RP)</Text></View>
           </View>
           {data.items.map((item, i) => (
-            <View key={item.id} style={[s.tRow, { backgroundColor: i % 2 === 0 ? LIGHT : WHITE }]}>
+            <View key={item.id} style={s.tRow} wrap={false}>
               <View style={s.colNo}>   <Text style={s.tdGC}>{i + 1}</Text></View>
               <View style={s.colDesc}>
                 <Text style={s.tdBold}>{item.description}</Text>
@@ -203,44 +202,47 @@ export function InvoicePDF({ data, logo }: { data: InvoiceData; logo?: { data: B
           ))}
         </View>
 
-        {/* 4. TERBILANG */}
-        <View style={s.terbBox}>
-          <Text style={s.terbTxt}>Terbilang: &quot;{numberToWords(total)}&quot;</Text>
+        {/* 4. WORDS + TOTALS */}
+        <View style={s.sumRow} wrap={false}>
+          <View style={s.wordsBlock}>
+            <Text style={s.blockLabel}>TERBILANG</Text>
+            <Text style={s.wordsTxt}>{numberToWords(total)}</Text>
+          </View>
+          <View style={s.totBlock}>
+            <View style={s.totRow}><Text style={s.totLbl}>Subtotal</Text><Text style={s.totVal}>Rp {formatCurrency(subtotal)}</Text></View>
+            <View style={s.totRow}><Text style={s.totLbl}>Diskon</Text><Text style={s.totVal}>Rp {formatCurrency(data.discount)}</Text></View>
+            <View style={s.totRow}><Text style={s.totLbl}>Pajak ({data.taxRate}%)</Text><Text style={s.totVal}>Rp {formatCurrency(taxAmt)}</Text></View>
+            <View style={s.totBox}>
+              <Text style={s.totBoxLbl}>TOTAL TAGIHAN</Text>
+              <Text style={s.totBoxVal}>Rp {formatCurrency(total)}</Text>
+            </View>
+          </View>
         </View>
 
-        {/* 5. TOTALS */}
-        <View>
-          <View style={s.totRow}><Text style={s.totLbl}>Subtotal</Text><Text style={s.totVal}>Rp {formatCurrency(subtotal)}</Text></View>
-          <View style={s.totRow}><Text style={s.totLbl}>Diskon</Text><Text style={s.totVal}>Rp {formatCurrency(data.discount)}</Text></View>
-          <View style={s.totRow}><Text style={s.totLbl}>Pajak ({data.taxRate}%)</Text><Text style={s.totVal}>Rp {formatCurrency(taxAmt)}</Text></View>
-          <View style={s.totFinal}><Text style={s.totFLbl}>Total Tagihan</Text><Text style={s.totFVal}>Rp {formatCurrency(total)}</Text></View>
-        </View>
-
-        {/* 6. PAYMENT + SIGNATURE */}
-        <View style={s.paySigRow}>
+        {/* 5. PAYMENT + SIGNATURE */}
+        <View style={s.paySigRow} wrap={false}>
           <View style={s.payBlock}>
-            <Text style={s.payBLabel}>INSTRUKSI PEMBAYARAN</Text>
+            <Text style={s.blockLabel}>INSTRUKSI PEMBAYARAN</Text>
             <Text style={s.payIntro}>Mohon lakukan transfer pembayaran ke rekening berikut:</Text>
-            <View style={s.payRow}><Text style={s.payLbl}>Nama Bank</Text><Text style={s.payColon}>:</Text><Text style={s.payVal}>{data.bankName}</Text></View>
-            <View style={s.payRow}><Text style={s.payLbl}>No. Rekening</Text><Text style={s.payColon}>:</Text><Text style={s.payVal}>{data.accountNumber}</Text></View>
-            <View style={s.payRow}><Text style={s.payLbl}>Atas Nama</Text><Text style={s.payColon}>:</Text><Text style={s.payVal}>{data.accountHolder || data.senderName}</Text></View>
+            <View style={s.payRow}><Text style={s.payLbl}>Nama Bank</Text><Text style={s.payVal}>{data.bankName}</Text></View>
+            <View style={s.payRow}><Text style={s.payLbl}>No. Rekening</Text><Text style={s.payVal}>{data.accountNumber}</Text></View>
+            <View style={s.payRow}><Text style={s.payLbl}>Atas Nama</Text><Text style={s.payVal}>{data.accountHolder || data.senderName}</Text></View>
           </View>
           <View style={s.sigBlock}>
-            <Text style={s.sigLbl}>Hormat Kami,</Text>
-            <View style={s.sigSpacer} />
-            <Text style={s.sigLine}>─────────────────</Text>
+            <Text style={s.sigLbl}>Hormat kami,</Text>
+            <View style={s.sigSpace} />
             <Text style={s.sigName}>{data.senderName}</Text>
-            <Text style={s.sigTitle}>{data.senderTitle}</Text>
+            {data.senderTitle ? <Text style={s.sigTitle}>{data.senderTitle}</Text> : null}
           </View>
         </View>
 
-        {/* 7. FOOTER */}
-        <View style={s.footerRule} />
-        <Text style={s.footerTxt}>
-          Terima kasih atas kepercayaan dan kerja sama Anda.{'\n'}
-          Jika ada pertanyaan terkait invoice ini, silakan hubungi kami melalui WhatsApp{' '}
-          {data.senderPhone} atau email {data.senderEmail}
-        </Text>
+        {/* 6. FOOTER */}
+        <View style={s.footer} fixed>
+          <Text style={s.footerTxt}>
+            Terima kasih atas kepercayaan dan kerja sama Anda. Pertanyaan tentang invoice ini dapat disampaikan melalui
+            {data.senderPhone ? ` ${data.senderPhone}` : ''}{data.senderPhone && data.senderEmail ? ' atau' : ''}{data.senderEmail ? ` ${data.senderEmail}` : ''}.
+          </Text>
+        </View>
 
       </Page>
     </Document>
@@ -251,7 +253,6 @@ function MetaRow({ s, label, value }: { s: ReturnType<typeof buildStyles>; label
   return (
     <View style={s.metaRow}>
       <Text style={s.metaLbl}>{label}</Text>
-      <Text style={s.metaColon}>:</Text>
       <Text style={s.metaVal}>{value}</Text>
     </View>
   );

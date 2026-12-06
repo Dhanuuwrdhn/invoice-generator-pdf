@@ -4,7 +4,7 @@ import { requireVerifiedUser } from '@/lib/auth/current-user';
 import { getInvoice } from '@/lib/invoices/service';
 import { listTemplates } from '@/lib/templates';
 
-export const metadata = { title: 'Edit invoice — Invoice PDF' };
+export const metadata = { title: 'Edit invoice — InvoicePDF' };
 
 export default async function EditInvoicePage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireVerifiedUser();

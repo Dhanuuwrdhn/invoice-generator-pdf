@@ -1,30 +1,35 @@
 import Link from 'next/link';
 import { logoutAction } from '@/app/(auth)/actions';
+import { Wordmark } from '@/components/Kuitansi';
+import { LangToggle } from '@/components/Lang';
+import { AppNav } from '@/components/AppNav';
 import { isAdminEmail } from '@/lib/auth/admin-emails';
 import { requireVerifiedUser } from '@/lib/auth/current-user';
+import { getLang } from '@/lib/lang';
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const user = await requireVerifiedUser();
+  const lang = await getLang();
   return (
-    <div className="min-h-screen bg-[#E7EBE2]">
-      <header className="border-b border-[#C9D1C2] bg-[#E7EBE2]">
-        <div className="max-w-5xl mx-auto px-4 h-12 flex items-center gap-4 text-sm">
-          <Link href="/invoices" className="font-mono font-bold tracking-tight text-[#19261F]">
-            INVOICE<span className="text-[#0B5C42]">·</span>PDF
-          </Link>
-          <nav className="flex gap-3 text-[#5C6A5E]">
-            <Link href="/" className="hover:text-[#19261F]">Home</Link>
-            <Link href="/invoices" className="hover:text-[#19261F]">Invoices</Link>
-            <Link href="/settings" className="hover:text-[#19261F]">Settings</Link>
-            {isAdminEmail(user.email) && <Link href="/admin" className="hover:text-[#19261F]">Admin</Link>}
-          </nav>
-          <span className="ml-auto font-mono text-xs text-[#19261F]" data-testid="token-balance">
-            {user.tokenBalance} tokens
-          </span>
-          <span className="hidden sm:inline text-xs text-[#5C6A5E]">{user.email}</span>
-          <form action={logoutAction}>
-            <button className="text-xs text-[#5C6A5E] hover:text-[#19261F]">Sign out</button>
-          </form>
+    <div className="min-h-screen bg-desk">
+      <header className="border-b-2 border-print bg-leaf">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+          <Link href="/invoices" aria-label="InvoicePDF"><Wordmark /></Link>
+          <AppNav admin={isAdminEmail(user.email)} />
+          <div className="ml-auto flex items-center gap-4">
+            <span
+              data-testid="token-balance"
+              title={lang === 'id' ? 'Saldo token' : 'Token balance'}
+              className="tnum border border-carbon px-2 py-0.5 font-cond text-sm font-bold uppercase tracking-[0.06em] text-carbon"
+            >
+              {user.tokenBalance} token
+            </span>
+            <span className="hidden text-xs text-muted md:inline">{user.email}</span>
+            <LangToggle />
+            <form action={logoutAction}>
+              <button className="label-print text-[13px] text-muted hover:text-print">{lang === 'id' ? 'Keluar' : 'Sign out'}</button>
+            </form>
+          </div>
         </div>
       </header>
       {children}

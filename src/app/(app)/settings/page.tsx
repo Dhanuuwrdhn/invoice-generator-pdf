@@ -2,7 +2,7 @@ import { requireVerifiedUser } from '@/lib/auth/current-user';
 import { getSettings } from '@/lib/settings';
 import { SettingsForm } from './settings-form';
 
-export const metadata = { title: 'Settings — Invoice PDF' };
+export const metadata = { title: 'Pengaturan — InvoicePDF' };
 
 export default async function SettingsPage() {
   const user = await requireVerifiedUser();

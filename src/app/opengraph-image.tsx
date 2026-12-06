@@ -1,33 +1,29 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'InvoicePDF — Invoice PDF profesional dalam hitungan detik';
+export const alt = 'InvoicePDF — Invoice rapi, jadi dalam hitungan menit';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
+// One kuitansi leaf on the desk, carbon copies behind, same palette as the site.
 export default function OgImage() {
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', background: '#E7EBE2', padding: '64px', fontFamily: 'sans-serif' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flex: 1 }}>
-          <div style={{ display: 'flex', fontSize: 32, fontWeight: 700, color: '#19261F' }}>
-            INVOICE<span style={{ color: '#0B5C42' }}>·</span>PDF
+      <div style={{ width: '100%', height: '100%', display: 'flex', background: '#E9E8E1', padding: 56, position: 'relative' }}>
+        <div style={{ position: 'absolute', left: 72, top: 76, right: 40, bottom: 36, background: '#F3E39A', display: 'flex' }} />
+        <div style={{ position: 'absolute', left: 64, top: 66, right: 48, bottom: 46, background: '#F3C8CE', display: 'flex' }} />
+        <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', flex: 1, background: '#F7F7F2', borderTop: '14px solid #B0263A', padding: '44px 56px' }}>
+          <div style={{ display: 'flex', fontSize: 34, fontWeight: 800, color: '#B0263A', letterSpacing: 1 }}>
+            INVOICE<span style={{ color: '#28307A' }}>·</span>PDF
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', fontSize: 68, fontWeight: 700, lineHeight: 1.08, color: '#19261F' }}>
-            <span>Invoice profesional,</span>
-            <span style={{ color: '#0B5C42' }}>siap kirim dalam detik.</span>
+          <div style={{ display: 'flex', flexDirection: 'column', marginTop: 40, fontSize: 76, fontWeight: 800, lineHeight: 1.02, color: '#B0263A', textTransform: 'uppercase' }}>
+            <span>Invoice rapi,</span>
+            <span>jadi dalam hitungan menit.</span>
           </div>
-          <div style={{ display: 'flex', fontSize: 28, color: '#5C6A5E' }}>
-            Terbilang otomatis · Termin & PPN · 10 invoice gratis
-          </div>
-        </div>
-        {/* Mini invoice sheet */}
-        <div style={{ display: 'flex', flexDirection: 'column', width: 300, marginLeft: 48, background: '#FFFFFF', borderRadius: 16, padding: 28, border: '2px solid #C9D1C2' }}>
-          <div style={{ display: 'flex', height: 14, width: 120, background: '#0B5C42', borderRadius: 4, marginBottom: 24 }} />
-          {[200, 240, 170, 220, 150].map((w, i) => (
-            <div key={i} style={{ display: 'flex', height: 10, width: w, background: '#D7DDCF', borderRadius: 4, marginBottom: 16 }} />
-          ))}
-          <div style={{ display: 'flex', marginTop: 'auto', height: 44, background: '#0B5C42', borderRadius: 8, color: '#F6F7F1', fontSize: 22, fontWeight: 700, alignItems: 'center', justifyContent: 'center' }}>
-            Rp 12.500.000
+          <div style={{ display: 'flex', marginTop: 'auto', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', fontSize: 28, color: '#5F5A57' }}>Termin · PPN · kop sendiri · 10 token gratis</div>
+            <div style={{ display: 'flex', border: '4px solid #B0263A', padding: '8px 20px', fontSize: 40, fontWeight: 700, color: '#28307A' }}>
+              Rp 24.500.000
+            </div>
           </div>
         </div>
       </div>
