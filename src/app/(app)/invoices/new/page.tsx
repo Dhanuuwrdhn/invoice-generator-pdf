@@ -4,7 +4,7 @@ import { emptyInvoiceData } from '@/lib/invoices/empty';
 import { getSettings, settingsToInvoiceDefaults } from '@/lib/settings';
 import { listTemplates } from '@/lib/templates';
 
-export const metadata = { title: 'New invoice — Invoice PDF' };
+export const metadata = { title: 'Invoice baru — InvoicePDF' };
 
 export default async function NewInvoicePage() {
   const user = await requireVerifiedUser();

@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T06:51:11+00:00",
+  "title": "Design System: InvoicePDF",
+  "extensions": {
+    "colorMeta": {
+      "print": {
+        "role": "primary",
+        "displayName": "Kuitansi Red",
+        "canonical": "#B0263A",
+        "tonalRamp": [
+          "#35171B",
+          "#62232C",
+          "#922A39",
+          "#C82D44",
+          "#D45E6F",
+          "#DB959F",
+          "#E7C6CB",
+          "#F6EEEF"
+        ]
+      },
+      "print-deep": {
+        "role": "primary",
+        "displayName": "Deep Kuitansi Red",
+        "canonical": "#8E1B2D",
+        "tonalRamp": [
+          "#36161B",
+          "#64212B",
+          "#952739",
+          "#CC2942",
+          "#D75B6F",
+          "#DC939E",
+          "#E8C5CA",
+          "#F7EEEF"
+        ]
+      },
+      "carbon": {
+        "role": "secondary",
+        "displayName": "Carbon Blue",
+        "canonical": "#28307A",
+        "tonalRamp": [
+          "#1A1D32",
+          "#2A2E5B",
+          "#353D87",
+          "#3E4AB7",
+          "#6B74C7",
+          "#9CA2D3",
+          "#C9CCE3",
+          "#EFF0F6"
+        ]
+      },
+      "carbon-deep": {
+        "role": "secondary",
+        "displayName": "Deep Carbon",
+        "canonical": "#1D235C",
+        "tonalRamp": [
+          "#1A1C32",
+          "#292E5C",
+          "#343C88",
+          "#3C48B9",
+          "#6A73C8",
+          "#9BA1D4",
+          "#C9CBE3",
+          "#EFF0F6"
+        ]
+      },
+      "copy-pink": {
+        "role": "tertiary",
+        "displayName": "Copy Pink",
+        "canonical": "#F3C8CE",
+        "tonalRamp": [
+          "#35171B",
+          "#62232C",
+          "#922A39",
+          "#C72E43",
+          "#D35F6F",
+          "#DA959F",
+          "#E7C6CA",
+          "#F6EEEF"
+        ]
+      },
+      "copy-yellow": {
+        "role": "tertiary",
+        "displayName": "Copy Yellow",
+        "canonical": "#F3E39A",
+        "tonalRamp": [
+          "#393214",
+          "#695B1C",
+          "#9E871F",
+          "#D9B71C",
+          "#E0C752",
+          "#E2D38D",
+          "#EAE3C2",
+          "#F7F5ED"
+        ]
+      },
+      "cover": {
+        "role": "tertiary",
+        "displayName": "Cover Maroon",
+        "canonical": "#5E1A24",
+        "tonalRamp": [
+          "#34191D",
+          "#5E272F",
+          "#8C313E",
+          "#BE374B",
+          "#CC6675",
+          "#D699A2",
+          "#E5C8CC",
+          "#F6EFF0"
+        ]
+      },
+      "leaf": {
+        "role": "neutral",
+        "displayName": "Leaf",
+        "canonical": "#F7F7F2",
+        "tonalRamp": [
+          "#2C2C21",
+          "#4E4E37",
+          "#72724B",
+          "#97975E",
+          "#AFAF83",
+          "#C4C4AB",
+          "#DCDCD0",
+          "#F4F4F1"
+        ]
+      },
+      "desk": {
+        "role": "neutral",
+        "displayName": "Desk",
+        "canonical": "#E9E8E1",
+        "tonalRamp": [
+          "#2A2923",
+          "#4A483B",
+          "#6B6852",
+          "#8D8868",
+          "#A7A38B",
+          "#C0BEAF",
+          "#DAD9D2",
+          "#F3F3F1"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5E5E5E",
+          "#7A7A7A",
+          "#999999",
+          "#B8B8B8",
+          "#D6D6D6",
+          "#F2F2F2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1C1A1B",
+        "tonalRamp": [
+          "#272526",
+          "#444042",
+          "#615B5E",
+          "#7F767A",
+          "#9C9699",
+          "#BAB6B8",
+          "#D7D5D6",
+          "#F2F2F2"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#5F5A57",
+        "tonalRamp": [
+          "#272625",
+          "#444240",
+          "#625D5B",
+          "#807975",
+          "#9D9895",
+          "#BAB7B5",
+          "#D7D6D5",
+          "#F3F2F2"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#DCD6CF",
+        "tonalRamp": [
+          "#2A2723",
+          "#4A433B",
+          "#6B5F52",
+          "#8D7C68",
+          "#A79A8B",
+          "#C0B8AF",
+          "#DAD7D2",
+          "#F3F2F1"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "canonical": "#C4B9B0",
+        "tonalRamp": [
+          "#2A2623",
+          "#49423B",
+          "#6A5D53",
+          "#8C7969",
+          "#A6988C",
+          "#BFB7B0",
+          "#DAD6D2",
+          "#F3F2F1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Leaf header h1 on the landing."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Landing section heads; app page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Editor section heads and summary card head."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Landing reading copy."
+      },
+      "body-sm": {
+        "displayName": "Body Sm",
+        "purpose": "App copy, list rows, inputs, helper text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Printed field labels, nav, captions (uppercase)."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Every action (uppercase)."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Money in carbon: amounts, totals, token chip."
+      },
+      "hand": {
+        "displayName": "Hand",
+        "purpose": "Kalam: carbon-written leaf values and terbilang only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "leaf",
+        "value": "0 18px 40px -24px rgba(40,48,122,0.45)",
+        "purpose": "The one soft carbon-tinted shadow under a lifted leaf: hero, auth leaf, summary card."
+      },
+      {
+        "name": "menu",
+        "value": "0 12px 30px -16px rgba(40,48,122,0.5)",
+        "purpose": "Template dropdown, the only floating layer."
+      },
+      {
+        "name": "copy-sheets",
+        "value": "pink sheet offset 7px/7px; yellow sheet offset 14px/14px rotated 0.4deg",
+        "purpose": "Carbon copies under the hero and auth leaves (rendered as absolutely positioned sheets, not box-shadow)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ink-in",
+        "value": "clip-path inset(0 100% 0 0) to inset(0) 0.7s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Terbilang writes itself left to right when the amount changes. The only motion."
+      },
+      {
+        "name": "color-transition",
+        "value": "transition-colors (150ms default)",
+        "purpose": "Button and link hover colour shifts."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition none",
+        "purpose": "prefers-reduced-motion shows the terbilang at once."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "textures": [
+      {
+        "name": "write-line",
+        "value": "radial-gradient(circle, #B0263A 0.9px, transparent 1.1px) 6px 2px repeat-x bottom",
+        "purpose": "Dotted red write-on line under a written value."
+      },
+      {
+        "name": "perforation",
+        "value": "radial-gradient(circle, #E9E8E1 3px, transparent 3.5px) 8px 14px repeat-y",
+        "purpose": "Stub perforation on the hero leaf."
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid #28307A; outline-offset: 2px",
+      "purpose": "Global :focus-visible ring in carbon."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The printed red action: generate PDF, sign in, make this invoice.",
+      "html": "<button class=\"ds-btn-primary\">Buat PDF</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--print,#B0263A);color:var(--leaf,#F7F7F2);padding:10px 20px;border:0;border-radius:0;font-family:'Barlow Condensed',Barlow,sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;transition:background-color .15s}.ds-btn-primary:hover{background:var(--print-deep,#8E1B2D)}.ds-btn-primary:focus-visible{outline:2px solid var(--carbon,#28307A);outline-offset:2px}.ds-btn-primary:disabled{opacity:.6;cursor:wait}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Red-outlined secondary action: Register in the nav, template menu.",
+      "html": "<button class=\"ds-btn-quiet\">Daftar</button>",
+      "css": ".ds-btn-quiet{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--print,#B0263A);border:1px solid var(--print,#B0263A);border-radius:0;padding:8px 16px;font-family:'Barlow Condensed',Barlow,sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;transition:background-color .15s}.ds-btn-quiet:hover{background:rgba(243,200,206,.5)}.ds-btn-quiet:focus-visible{outline:2px solid var(--carbon,#28307A);outline-offset:2px}"
+    },
+    {
+      "name": "Cover CTA",
+      "kind": "button",
+      "refersTo": "button-cover",
+      "description": "Yellow copy-sheet action on the maroon cover band.",
+      "html": "<div class=\"ds-cover\"><a class=\"ds-btn-cover\" href=\"#\">Buat akun gratis</a></div>",
+      "css": ".ds-cover{background:var(--cover,#5E1A24);padding:32px}.ds-btn-cover{display:inline-block;background:var(--copy-yellow,#F3E39A);color:var(--cover,#5E1A24);padding:12px 24px;font-family:'Barlow Condensed',Barlow,sans-serif;font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;transition:background-color .15s}.ds-btn-cover:hover{background:var(--leaf,#F7F7F2)}.ds-btn-cover:focus-visible{outline:2px solid var(--carbon,#28307A);outline-offset:2px}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "Printed red caps label above a square white box; values in carbon.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Nomor invoice</span><input class=\"ds-field-input\" placeholder=\"INV-DP/001/IV/2026\"></label>",
+      "css": ".ds-field{display:block;max-width:320px}.ds-field-label{display:block;margin-bottom:4px;font-family:'Barlow Condensed',Barlow,sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--print,#B0263A)}.ds-field-input{width:100%;background:#fff;border:1px solid var(--rule-strong,#C4B9B0);border-radius:0;padding:8px 12px;font-family:Barlow,sans-serif;font-size:15px;color:var(--carbon,#28307A);caret-color:var(--carbon,#28307A)}.ds-field-input::placeholder{color:var(--muted,#5F5A57);font-style:italic}.ds-field-input:focus{border-color:var(--carbon,#28307A);outline:none}"
+    },
+    {
+      "name": "App Navigation",
+      "kind": "nav",
+      "description": "Leaf header with red bottom rule; printed-caps links, active underlined red; token chip.",
+      "html": "<header class=\"ds-appnav\"><span class=\"ds-wordmark\">Invoice<span>·</span>PDF</span><nav><a href=\"#\" class=\"ds-navlink\" aria-current=\"page\">Invoice</a><a href=\"#\" class=\"ds-navlink\">Pengaturan</a></nav><span class=\"ds-token\">10 token</span></header>",
+      "css": ".ds-appnav{display:flex;align-items:center;gap:24px;background:var(--leaf,#F7F7F2);border-bottom:2px solid var(--print,#B0263A);padding:12px 16px}.ds-appnav nav{display:flex;gap:20px}.ds-wordmark{font-family:'Barlow Condensed',Barlow,sans-serif;font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--print,#B0263A)}.ds-wordmark span{color:var(--carbon,#28307A)}.ds-navlink{font-family:'Barlow Condensed',Barlow,sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink,#1C1A1B);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}.ds-navlink:hover{color:var(--print,#B0263A)}.ds-navlink[aria-current=page]{color:var(--print,#B0263A);border-color:var(--print,#B0263A)}.ds-navlink:focus-visible{outline:2px solid var(--carbon,#28307A);outline-offset:2px}.ds-token{margin-left:auto;border:1px solid var(--carbon,#28307A);padding:2px 8px;font-family:'Barlow Condensed',Barlow,sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--carbon,#28307A);font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Form Section",
+      "kind": "card",
+      "refersTo": "form-section",
+      "description": "Editor section: leaf panel under a 2px red rule, condensed red title.",
+      "html": "<section class=\"ds-section\"><h2>Dari</h2><p>Nama, jabatan, kota, telepon, email.</p></section>",
+      "css": ".ds-section{background:var(--leaf,#F7F7F2);border-top:2px solid var(--print,#B0263A);padding:20px 28px;max-width:420px}.ds-section h2{margin:0 0 12px;font-family:'Barlow Condensed',Barlow,sans-serif;font-size:24px;font-weight:800;text-transform:uppercase;color:var(--print,#B0263A)}.ds-section p{margin:0;font-family:Barlow,sans-serif;font-size:15px;color:var(--muted,#5F5A57)}"
+    },
+    {
+      "name": "Kuitansi Line",
+      "kind": "custom",
+      "description": "Signature: printed label beside a carbon hand value on a dotted red write-on line, with the boxed amount.",
+      "html": "<div class=\"ds-leaf\"><div class=\"ds-line\"><span class=\"ds-line-label\">Uang sejumlah</span><span class=\"ds-amount\"><b>Rp</b> 24.500.000</span></div><div class=\"ds-line\"><span class=\"ds-line-label\">Terbilang</span><span class=\"ds-hand\">Dua Puluh Empat Juta Lima Ratus Ribu Rupiah</span></div></div>",
+      "css": ".ds-leaf{position:relative;background:var(--leaf,#F7F7F2);padding:24px;box-shadow:0 18px 40px -24px rgba(40,48,122,0.45);box-shadow:7px 7px 0 var(--copy-pink,#F3C8CE),14px 14px 0 var(--copy-yellow,#F3E39A),0 18px 40px -24px rgba(40,48,122,.45);margin:0 16px 16px 0}.ds-line{display:grid;grid-template-columns:9rem 1fr;gap:16px;align-items:center;margin-bottom:14px}.ds-line-label{font-family:'Barlow Condensed',Barlow,sans-serif;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--print,#B0263A)}.ds-amount{border:2px solid var(--print,#B0263A);padding:6px 14px;font-family:Kalam,cursive;font-size:32px;font-weight:700;color:var(--carbon,#28307A);font-variant-numeric:tabular-nums}.ds-amount b{font-family:'Barlow Condensed',sans-serif;font-size:22px;color:var(--print,#B0263A);margin-right:8px}.ds-hand{font-family:Kalam,cursive;font-size:22px;color:var(--carbon,#28307A);padding-bottom:4px;background-image:radial-gradient(circle,var(--print,#B0263A) .9px,transparent 1.1px);background-size:6px 2px;background-repeat:repeat-x;background-position:0 100%}"
+    },
+    {
+      "name": "Summary Total",
+      "kind": "card",
+      "refersTo": "amount-box",
+      "description": "Editor sticky summary: red-edged leaf, boxed carbon total, terbilang in hand, full-width action.",
+      "html": "<aside class=\"ds-summary\"><h3>Total</h3><div class=\"ds-total\"><small>Total tagihan</small><strong>Rp 19.980.000</strong></div><button class=\"ds-btn-primary-wide\">Buat PDF</button><p>Invoice ini memakai 1 token.</p></aside>",
+      "css": ".ds-summary{width:280px;background:var(--leaf,#F7F7F2);border-top:6px solid var(--print,#B0263A);padding:20px;box-shadow:0 18px 40px -24px rgba(40,48,122,0.45);}.ds-summary h3{margin:0 0 12px;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;text-transform:uppercase;color:var(--print,#B0263A)}.ds-total{border:2px solid var(--print,#B0263A);padding:8px 12px}.ds-total small{display:block;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--print,#B0263A)}.ds-total strong{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:800;color:var(--carbon,#28307A);font-variant-numeric:tabular-nums}.ds-btn-primary-wide{margin-top:20px;width:100%;background:var(--print,#B0263A);color:var(--leaf,#F7F7F2);border:0;padding:12px;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}.ds-btn-primary-wide:hover{background:var(--print-deep,#8E1B2D)}.ds-btn-primary-wide:focus-visible{outline:2px solid var(--carbon,#28307A);outline-offset:2px}.ds-summary p{margin:12px 0 0;font-family:Barlow,sans-serif;font-size:12px;color:var(--muted,#5F5A57)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Kuitansi Karbon",
+    "overview": "Every surface is a leaf torn from an Indonesian carbon receipt book lying on a desk. The book's form is printed in kuitansi red: the labels, the rules, the boxes, the headings, the primary action. Whatever the user writes on the form is carbon blue: their input values, totals, the token balance, the terbilang. That split (red = printed by the book, blue = written by you) is the whole system; it tells the user at a glance what is the product and what is theirs. The pink and yellow carbon copies peek out from under the top leaf, and the maroon book cover closes the landing page.\n\nThe world is square, flat and paper-honest. Corners are never rounded. Depth comes from stacked sheets offset behind a leaf and one soft, blue-tinted leaf shadow, not from cards and elevation tiers. Type is condensed and printed: Barlow Condensed uppercase for anything the book prints, Barlow for reading, Kalam handwriting only where a value is literally written in carbon on the landing leaf and the editor's terbilang line. Density is form-like: label above field, ruled sections, tabular figures.\n\nThe PDF is the product, and it plays the same game in the user's own colour: the user's accent prints the rules, labels and boxes, while every filled value stays near-black so the document reads sober to a finance team. The web world is ours; the PDF letterhead is theirs. The UI is bilingual (EN/ID toggle); the PDF stays Indonesian.",
+    "keyCharacteristics": [
+      "Two inks with fixed meaning: print red for the form, carbon blue for what the user fills in.",
+      "Leaf (#F7F7F2) sheets on a desk (#E9E8E1) ground; pink and yellow copies offset 7px and 14px behind the hero leaf and the auth leaf.",
+      "Square corners everywhere; borders, rules and dotted write-on lines do the structural work.",
+      "Barlow Condensed uppercase as the printed voice; Kalam only for carbon-written demo values and terbilang.",
+      "One motion: the terbilang writes itself in with an ink reveal."
+    ],
+    "rules": [
+      {
+        "name": "The Two Inks Rule",
+        "body": "Red is printed by the book, blue is written by the user. Never set a user value in red or a printed label in blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cover Once Rule",
+        "body": "Cover maroon is a closing band, used once per page at most; it is not a surface for app screens.",
+        "section": "colors"
+      },
+      {
+        "name": "The Their Colour Rule",
+        "body": "On the PDF the user's chosen accent replaces kuitansi red for rules, labels and boxes; filled values stay near-black (#1A1A1A, secondary #55534F). Our red never appears on a user's PDF unless they pick it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Printed Caps Rule",
+        "body": "Anything the book prints (labels, headings, buttons, nav) is Barlow Condensed uppercase. Reading copy is never uppercase.",
+        "section": "typography"
+      },
+      {
+        "name": "The Carbon Hand Rule",
+        "body": "Kalam is only for values written in carbon on a leaf: the landing demo inputs and the terbilang line. Never for headings, labels, buttons or app form inputs.",
+        "section": "typography"
+      },
+      {
+        "name": "The Their Fonts Rule",
+        "body": "Caladea, Lato and Montserrat are the user's PDF fonts. In the web UI they appear only as live preview: the StylePicker \"Aa\" swatches and the editor's field values. They are not the site's voice.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Money Rule",
+        "body": "Every amount, total and token count uses tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sheets Not Cards Rule",
+        "body": "Lift is shown by carbon copies under a leaf and the single leaf shadow. No elevation tiers, no hard offset shadows, no shadowed cards in lists.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** print every label, heading and action in Barlow Condensed uppercase red, and set every user-entered value in carbon blue.",
+      "**Do** keep every corner square (0px) and draw structure with red rules, dotted write-on lines and red boxes.",
+      "**Do** put lifted sheets on the desk ground with the pink (7px) and yellow (14px) copies beneath and the single leaf shadow `0 18px 40px -24px rgba(40,48,122,0.45)`.",
+      "**Do** use tabular figures for every amount, total and token count.",
+      "**Do** show the token cost next to the action that spends it.",
+      "**Do** keep both EN and ID strings for every UI text; keep PDF text Indonesian.",
+      "**Do** let the user's colour and font lead on the PDF: their colour prints rules, labels and boxes; values stay near-black."
+    ],
+    "donts": [
+      "**Don't** round corners or use pill buttons; the kuitansi is square.",
+      "**Don't** add shadows beyond the leaf shadow and the menu shadow, or stack shadowed cards.",
+      "**Don't** use Kalam outside carbon-written leaf values and the terbilang line.",
+      "**Don't** use Caladea, Lato or Montserrat as UI type; they exist only as PDF font previews.",
+      "**Don't** set user values in red or printed labels in blue.",
+      "**Don't** use cover maroon as an app surface or more than once on a page."
+    ]
+  }
+}

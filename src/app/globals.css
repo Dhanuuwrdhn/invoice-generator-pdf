@@ -1,39 +1,85 @@
 @import "tailwindcss";
 
+/* Kuitansi Karbon: a leaf from the carbon receipt book. */
 :root {
-  /* ── Fiscal ledger palette ── */
-  --paper:     #E7EBE2;   /* pale sage ledger pad */
-  --surface:   #F6F7F1;   /* warm paper white */
-  --ink:       #19261F;   /* deep pine ink */
-  --ink-soft:  #5C6A5E;   /* muted ink */
-  --rule:      #C9D1C2;   /* sage rule */
-  --rule-soft: #D7DDCF;
-  --green:     #0B5C42;   /* accounting green — primary / paid / go */
-  --green-hov: #094B36;
-  --green-soft:#DCE7DF;
-  --red:       #A6392B;   /* ledger debit — totals, emphasis, danger */
+  --leaf: #F7F7F2;       /* white top leaf */
+  --desk: #E9E8E1;       /* the desk under the book */
+  --print: #B0263A;      /* the book's printed form ink */
+  --print-deep: #8E1B2D;
+  --carbon: #28307A;     /* carbon / ballpoint blue: everything the user writes */
+  --carbon-deep: #1D235C;
+  --copy-pink: #F3C8CE;  /* second sheet */
+  --copy-yellow: #F3E39A;/* third sheet */
+  --cover: #5E1A24;      /* book cover cloth */
+  --ink: #1C1A1B;
+  --muted: #5F5A57;
+  --rule: #DCD6CF;
+  --rule-strong: #C4B9B0;
 }
 
 @theme inline {
-  --color-background: var(--paper);
-  --color-foreground: var(--ink);
-  --font-sans:    'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-mono:    'Space Mono', ui-monospace, monospace;
+  --color-leaf: var(--leaf);
+  --color-desk: var(--desk);
+  --color-print: var(--print);
+  --color-print-deep: var(--print-deep);
+  --color-carbon: var(--carbon);
+  --color-carbon-deep: var(--carbon-deep);
+  --color-copy-pink: var(--copy-pink);
+  --color-copy-yellow: var(--copy-yellow);
+  --color-cover: var(--cover);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-cond: var(--font-barlow-cond), var(--font-barlow), sans-serif;
+  --font-hand: var(--font-kalam), cursive;
 }
 
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
+/* PDF fonts, self-hosted, for the live font preview in the editor. */
+@font-face { font-family: 'Caladea'; src: url('/fonts/caladea-regular.ttf'); font-display: swap; }
+@font-face { font-family: 'Caladea'; src: url('/fonts/caladea-bold.ttf'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Lato'; src: url('/fonts/lato-regular.ttf'); font-display: swap; }
+@font-face { font-family: 'Lato'; src: url('/fonts/lato-bold.ttf'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Montserrat'; src: url('/fonts/montserrat-regular.ttf'); font-display: swap; }
+@font-face { font-family: 'Montserrat'; src: url('/fonts/montserrat-bold.ttf'); font-weight: 700; font-display: swap; }
 
-input, select, textarea, button {
-  font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-}
-
-.font-mono { font-family: 'Space Mono', ui-monospace, monospace; }
+html { background: var(--desk); color: var(--ink); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--copy-pink); color: var(--carbon-deep); }
+input, textarea, select { caret-color: var(--carbon); }
+:focus-visible { outline: 2px solid var(--carbon); outline-offset: 2px; }
+a { text-underline-offset: 3px; }
+* { scrollbar-color: var(--rule-strong) transparent; }
 .tnum { font-variant-numeric: tabular-nums; }
+
+/* Printed form label: the book's own red caps. */
+.label-print {
+  font-family: var(--font-cond);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* A write-on line: dotted rule in print ink, the value sits on it in carbon. */
+.write-line {
+  background-image: radial-gradient(circle, var(--print) 0.9px, transparent 1.1px);
+  background-size: 6px 2px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+}
+
+/* Perforation between stub and leaf. */
+.perforation {
+  background-image: radial-gradient(circle, var(--desk) 3px, transparent 3.5px);
+  background-size: 8px 14px;
+  background-repeat: repeat-y;
+  background-position: center 0;
+}
+
+/* The terbilang writes itself: carbon ink revealed left to right. */
+@keyframes ink-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.ink-in { animation: ink-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }

@@ -1,18 +1,21 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth/current-user';
+import { getLang } from '@/lib/lang';
 import { logoutAction } from '../actions';
 import { ResendVerificationButton, VerifyForm } from '../forms';
 
-export const metadata = { title: 'Verify email — Invoice PDF' };
+export const metadata = { title: 'Verifikasi email — InvoicePDF' };
 
 export default async function VerifyPage({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
+  const lang = await getLang();
+  const id = lang === 'id';
   const { token } = await searchParams;
   if (token) {
     return (
       <>
-        <h1 className="text-lg font-semibold text-[#19261F] mb-4">Confirm your email</h1>
-        <VerifyForm token={token} />
+        <h1 className="font-cond text-3xl font-extrabold uppercase leading-none text-print">{id ? 'Konfirmasi email' : 'Confirm your email'}</h1>
+        <div className="mt-6"><VerifyForm token={token} /></div>
       </>
     );
   }
@@ -20,27 +23,31 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
   if (user?.emailVerifiedAt) redirect('/invoices');
   return (
     <>
-      <h1 className="text-lg font-semibold text-[#19261F] mb-2">Check your email</h1>
-      <p className="text-sm text-[#5C6A5E] mb-4">
-        We sent a verification link{user ? ` to ${user.email}` : ''}. It expires in 1 hour.
-      </p>
-      <p className="text-sm text-[#5C6A5E] mb-4">
-        Can&apos;t find it? Check your <strong>Spam</strong> or <strong>Promotions</strong> folder for an email
-        from noreply@bornworks.biz.id.
-      </p>
+      <h1 className="font-cond text-3xl font-extrabold uppercase leading-none text-print">{id ? 'Cek email Anda' : 'Check your email'}</h1>
+      <div className="mt-4 space-y-3 text-[15px] leading-relaxed text-ink">
+        <p>
+          {id ? 'Kami sudah mengirim tautan verifikasi' : 'We sent a verification link'}
+          {user ? <> {id ? 'ke' : 'to'} <strong className="text-carbon">{user.email}</strong></> : null}.{' '}
+          {id ? 'Tautan berlaku 1 jam.' : 'It expires in 1 hour.'}
+        </p>
+        <p className="text-muted">
+          {id ? 'Tidak ketemu? Cek folder Spam atau Promosi untuk email dari' : "Can't find it? Check Spam or Promotions for an email from"}{' '}
+          noreply@bornworks.biz.id.
+        </p>
+      </div>
       {!user && (
-        <p className="text-sm text-[#5C6A5E]">
-          Still nothing?{' '}
-          <Link href="/login" className="font-semibold text-[#0B5C42] underline">
-            Sign in to resend the link
+        <p className="mt-5 text-sm text-muted">
+          {id ? 'Masih belum ada?' : 'Still nothing?'}{' '}
+          <Link href="/login" className="font-medium text-carbon underline">
+            {id ? 'Masuk untuk kirim ulang tautan' : 'Sign in to resend the link'}
           </Link>
         </p>
       )}
       {user && (
-        <div className="space-y-3">
+        <div className="mt-6 space-y-3">
           <ResendVerificationButton />
           <form action={logoutAction}>
-            <button className="w-full text-sm text-[#5C6A5E] hover:text-[#19261F]">Sign out</button>
+            <button className="w-full text-sm text-muted hover:text-print">{id ? 'Keluar' : 'Sign out'}</button>
           </form>
         </div>
       )}

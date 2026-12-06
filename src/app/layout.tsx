@@ -1,40 +1,38 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata } from 'next';
+import { Barlow, Barlow_Condensed, Kalam } from 'next/font/google';
+import { LangProvider } from '@/components/Lang';
+import { getLang } from '@/lib/lang';
+import './globals.css';
+
+const barlow = Barlow({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-barlow', display: 'swap' });
+const barlowCond = Barlow_Condensed({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-barlow-cond', display: 'swap' });
+const kalam = Kalam({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-kalam', display: 'swap' });
 
 const description =
-  "Buat invoice PDF profesional untuk freelancer & konsultan: terbilang otomatis, termin, PPN, dan logo sendiri. Gratis 10 invoice.";
+  'Buat invoice PDF untuk freelancer & konsultan: terbilang otomatis, termin, PPN, dan logo sendiri. 10 token gratis setelah verifikasi email.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://invoice.bornworks.biz.id"),
-  title: "InvoicePDF — Invoice PDF Profesional dalam Detik",
+  metadataBase: new URL('https://invoice.bornworks.biz.id'),
+  title: 'InvoicePDF — Invoice PDF dengan terbilang otomatis',
   description,
   openGraph: {
-    title: "InvoicePDF — Invoice PDF Profesional dalam Detik",
+    title: 'InvoicePDF — Invoice PDF dengan terbilang otomatis',
     description,
-    url: "/",
-    siteName: "InvoicePDF by bornworks",
-    locale: "id_ID",
-    type: "website",
+    url: '/',
+    siteName: 'InvoicePDF by bornworks',
+    locale: 'id_ID',
+    type: 'website',
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: 'summary_large_image' },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const lang = await getLang();
   return (
-    <html lang="en" className="h-full antialiased">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=Lato:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang={lang} className={`h-full ${barlow.variable} ${barlowCond.variable} ${kalam.variable}`}>
+      <body className="min-h-full flex flex-col">
+        <LangProvider lang={lang}>{children}</LangProvider>
+      </body>
     </html>
   );
 }

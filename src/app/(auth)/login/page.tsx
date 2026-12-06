@@ -1,17 +1,23 @@
 import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth/current-user';
+import { getLang } from '@/lib/lang';
 import { LoginForm } from '../forms';
 
-export const metadata = { title: 'Sign in — Invoice PDF' };
+export const metadata = { title: 'Masuk — InvoicePDF' };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ reset?: string }> }) {
   if (await getCurrentUser()) redirect('/invoices');
+  const lang = await getLang();
   const { reset } = await searchParams;
   return (
     <>
-      <h1 className="text-lg font-semibold text-[#19261F] mb-4">Sign in</h1>
-      {reset && <p className="text-sm text-[#0B5C42] mb-4">Password updated. Sign in with your new password.</p>}
-      <LoginForm />
+      <h1 className="font-cond text-3xl font-extrabold uppercase leading-none text-print">{lang === 'id' ? 'Masuk' : 'Sign in'}</h1>
+      {reset && (
+        <p role="status" className="mt-3 text-sm font-medium text-carbon">
+          {lang === 'id' ? 'Password diperbarui. Masuk dengan password baru.' : 'Password updated. Sign in with your new password.'}
+        </p>
+      )}
+      <div className="mt-6"><LoginForm /></div>
     </>
   );
 }
